@@ -118,6 +118,15 @@ const TarefasScreen = ({ navigation }: NavigationProps) => {
               key={task.id}
               tarefa={task}
               onClick={() => navigation.navigate("Detalhe", { tarefa: task })}
+              onToggle={(id) => {
+                setTarefas((tarefasAtuais) =>
+                  tarefasAtuais.map((item) =>
+                    item.id === id
+                      ? { ...item, concluida: !item.concluida }
+                      : item,
+                  ),
+                );
+              }}
             />
           )}
           renderSectionHeader={({ section: { title } }) => (

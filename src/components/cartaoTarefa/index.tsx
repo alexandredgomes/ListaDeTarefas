@@ -5,12 +5,12 @@ import { Tarefa } from "./types";
 interface CartaoTarefaProps {
   tarefa: Tarefa;
   onClick?: (id: string) => void;
+  onToggle?: (id: string) => void;
 }
 
-const CartaoTarefa = ({ tarefa, onClick }: CartaoTarefaProps) => {
+const CartaoTarefa = ({ tarefa, onClick, onToggle }: CartaoTarefaProps) => {
   return (
-    <TouchableOpacity
-      activeOpacity={0.7}
+    <View
       style={{
         padding: 20,
         borderRadius: 8,
@@ -18,7 +18,6 @@ const CartaoTarefa = ({ tarefa, onClick }: CartaoTarefaProps) => {
         borderWidth: 1.5,
         borderColor: "#fff",
       }}
-      onPress={() => onClick && onClick(tarefa.id)}
     >
       <View
         style={{
@@ -28,22 +27,29 @@ const CartaoTarefa = ({ tarefa, onClick }: CartaoTarefaProps) => {
           borderRadius: 8,
         }}
       >
-        <Text
-          style={{
-            color: "#fff",
-            fontSize: 16,
-            fontFamily: "Arial",
-            fontWeight: "500",
-          }}
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={{ flex: 1 }}
+          onPress={() => onClick?.(tarefa.id)}
+          disabled={!onClick}
         >
-          {tarefa.titulo}
-        </Text>
+          <Text
+            style={{
+              color: "#fff",
+              fontSize: 16,
+              fontFamily: "Arial",
+              fontWeight: "500",
+            }}
+          >
+            {tarefa.titulo}
+          </Text>
+        </TouchableOpacity>
         <Checkbox
           value={tarefa.concluida}
-          onValueChange={onClick ? () => onClick(tarefa.id) : undefined}
+          onValueChange={onToggle ? () => onToggle(tarefa.id) : undefined}
         />
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 

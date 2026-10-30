@@ -1,74 +1,93 @@
-import React from 'react';
-import { 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  StyleSheet, 
-  SafeAreaView, 
-  ScrollView 
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
 } from 'react-native';
-import { ChevronLeft, Pencil, Calendar, Tag, Trash2 } from 'lucide-react-native';
+import { SafeAreaView } from "react-native-safe-area-context";
+import { ChevronLeft, Trash2 } from 'lucide-react-native';
+import { Tarefa } from "@/components/cartaoTarefa/types";
 
-export default function DetalheTarefa() {
+interface DetalheTarefaProps {
+  tarefa: Tarefa;
+  onBack: () => void;
+  onToggleComplete?: (id: string) => void;
+  onDelete?: (id: string) => void;
+}
+
+export default function DetalheTarefa({
+  tarefa,
+  onBack,
+  onToggleComplete,
+  onDelete,
+}: DetalheTarefaProps) {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         
         {/* Cabeçalho */}
         <View style={styles.header}>
-          <TouchableOpacity style={styles.iconButton}>
+          <TouchableOpacity style={styles.iconButton} onPress={onBack} accessibilityRole="button" accessibilityLabel="Voltar">
             <ChevronLeft size={24} color="#1F2937" />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Detalhe da tarefa</Text>
-          <TouchableOpacity style={styles.iconButton}>
-            <Pencil size={20} color="#1F2937" />
-          </TouchableOpacity>
+          <View style={styles.iconButton} />
         </View>
 
         {/* Cartão Principal: Informação da Tarefa */}
         <View style={styles.card}>
           <View style={styles.tagsContainer}>
-            <View style={styles.tagBlue}>
-              <Text style={styles.tagTextBlue}>Em curso</Text>
-            </View>
-            <View style={styles.tagOrange}>
-              <Text style={styles.tagTextOrange}>Prioridade alta</Text>
+            <View style={tarefa.concluida ? styles.tagGreen : styles.tagBlue}>
+              <Text style={tarefa.concluida ? styles.tagTextGreen : styles.tagTextBlue}>
+                {tarefa.concluida ? "Concluída" : "Pendente"}
+              </Text>
             </View>
           </View>
 
-          <Text style={styles.taskTitle}>Entregar relatório de Física</Text>
-
-          <View style={styles.metaContainer}>
-            <View style={styles.metaRow}>
-              <Calendar size={18} color="#9CA3AF" style={styles.metaIcon} />
-              <Text style={styles.metaText}>Entrega: 24 out, 23:59</Text>
-            </View>
-            <View style={styles.metaRow}>
-              <Tag size={18} color="#9CA3AF" style={styles.metaIcon} />
-              <Text style={styles.metaText}>Categoria: Escola</Text>
-            </View>
-          </View>
+          <Text style={styles.taskTitle}>{tarefa.titulo}</Text>
         </View>
 
-        {/* Cartão Secundário: Descrição */}
+        {/* Cartão Secundário: Estado */}
         <View style={styles.card}>
-          <Text style={styles.descriptionTitle}>Descrição</Text>
+          <Text style={styles.descriptionTitle}>Estado da tarefa</Text>
           <Text style={styles.descriptionText}>
-            Relatório da experiência do pêndulo simples. Incluir tabela de medições, gráfico e conclusão. Entregar em PDF no Moodle.
+            {tarefa.concluida
+              ? "Esta tarefa já está concluída."
+              : "Esta tarefa está pendente."}
           </Text>
         </View>
 
       </ScrollView>
 
       {/* Barra de Ações Fixa no Fundo */}
-      <View style={styles.bottomBar}>
-        <TouchableOpacity style={styles.deleteButton}>
-          <Trash2 size={24} color="#EF4444" />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.completeButton}>
-          <Text style={styles.completeButtonText}>Marcar como concluída</Text>
-        </TouchableOpacity>
-      </View>
+      {(onDelete || onToggleComplete) && (
+        <View style={styles.bottomBar}>
+          {onDelete && (
+            <TouchableOpacity
+              style={styles.deleteButton}
+              onPress={() => onDelete(tarefa.id)}
+              accessibilityRole="button"
+              accessibilityLabel="Excluir tarefa"
+            >
+              <Trash2 size={24} color="#EF4444" />
+            </TouchableOpacity>
+          )}
+          {onToggleComplete && (
+            <TouchableOpacity
+              style={styles.completeButton}
+              onPress={() => onToggleComplete(tarefa.id)}
+              accessibilityRole="button"
+            >
+              <Text style={styles.completeButtonText}>
+                {tarefa.concluida
+                  ? "Marcar como pendente"
+                  : "Marcar como concluída"}
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -135,14 +154,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
   },
-  tagOrange: {
-    backgroundColor: '#FFF7ED',
+  tagGreen: {
+    backgroundColor: '#ECFDF5',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
   },
-  tagTextOrange: {
-    color: '#C2410C',
+  tagTextGreen: {
+    color: '#047857',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -152,20 +171,6 @@ const styles = StyleSheet.create({
     color: '#111827',
     marginBottom: 16,
     lineHeight: 30,
-  },
-  metaContainer: {
-    gap: 12,
-  },
-  metaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  metaIcon: {
-    marginRight: 10,
-  },
-  metaText: {
-    color: '#6B7280',
-    fontSize: 14,
   },
   descriptionTitle: {
     fontSize: 16,
