@@ -2,7 +2,7 @@ import CartaoTarefa from "@/components/cartaoTarefa";
 import { Tarefa } from "@/components/cartaoTarefa/types";
 import { cores as colors } from "@/infraestructure/theme/colors";
 import { RootStackParamList } from "@/navigation/types";
-import { NativeStackScreenProps } from "expo-router";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useState } from "react";
 import {
   SectionList,

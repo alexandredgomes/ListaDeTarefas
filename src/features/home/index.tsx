@@ -1,5 +1,5 @@
 import { RootStackParamList } from "@/navigation/types";
-import { NativeStackScreenProps } from "expo-router";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useState } from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 
